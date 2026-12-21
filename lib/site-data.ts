@@ -22,15 +22,17 @@ export type SiteImage = {
   position?: string
 }
 
+const serviceArea = 'Nigeria'
+
 export const site = {
   name: 'SPETTCOM Sounds & Lights',
   shortName: 'SPETTCOM',
+  serviceArea,
   description:
-    'Professional sound systems, stage lighting and LED screen rentals for concerts, weddings, conferences and church programmes in Abuja.',
+    'Professional sound systems, stage lighting and LED screen rentals for concerts, weddings, conferences and church programmes nationwide.',
   seoDescription:
-    'SPETTCOM offers sound, stage lighting and LED screen rentals in Abuja, plus professional training, technical consultancy and equipment maintenance.',
+    `SPETTCOM offers sound, stage lighting and LED screen rentals, professional training, technical consultancy and equipment maintenance across ${serviceArea}.`,
   url: 'https://spettcom.vercel.app',
-  location: 'Abuja, Nigeria',
   logo: {
     src: '/images/spettcom-logo.jpeg',
     alt: 'SPETTCOM Sounds & Lights logo',
@@ -51,7 +53,7 @@ export const contact = {
     country: 'Nigeria',
   },
   quoteMessage:
-    "Hello SPETTCOM, I'd like to request a quote for an upcoming event.\n\nEvent type:\nDate:\nVenue:\nServices needed:",
+    "Hello SPETTCOM, I'd like to request a quote for an upcoming event.\n\nEvent type:\nDate:\nVenue, city and state:\nServices needed:",
 }
 
 export const social = {
@@ -138,7 +140,7 @@ export const about = {
   eyebrow: 'About SPETTCOM',
   heading: 'The technical crew behind events that sound and look right.',
   paragraphs: [
-    'SPETTCOM Sounds & Lights is a professional sound, lighting and LED screen rental company based in Kubwa, Abuja.',
+    'From our base in Kubwa, Abuja, SPETTCOM Sounds & Lights serves clients across all 36 states of Nigeria and the Federal Capital Territory.',
     'We supply and operate sound systems, stage lighting, LED screens and instruments for concerts, live recordings, conferences, weddings, church programmes, corporate events and outdoor shows.',
     'Our own equipment and an experienced on-site team mean clear sound, well-lit stages and an event that runs without technical surprises.',
     'We also offer hands-on training, technical consultancy and equipment maintenance for individuals, churches and organisations.',
@@ -224,7 +226,7 @@ export const services = [...eventServices, ...supportServices]
 
 export function serviceEnquiry({ title, enquiryFields }: Service) {
   if (!enquiryFields) {
-    return `Hello SPETTCOM, I'd like a quote for ${title.toLowerCase()}.\n\nEvent type:\nDate:\nVenue:`
+    return `Hello SPETTCOM, I'd like a quote for ${title.toLowerCase()}.\n\nEvent type:\nDate:\nVenue, city and state:`
   }
   return `Hello SPETTCOM, I'd like to enquire about ${title}.\n\n${enquiryFields.map((field) => `${field}:`).join('\n')}`
 }

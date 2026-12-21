@@ -8,6 +8,8 @@ import { Services } from '@/components/site/services'
 import { WhatsAppFloat } from '@/components/site/whatsapp-float'
 import { contact, facebookUrl, heroImage, services, site } from '@/lib/site-data'
 
+const areaServed = { '@type': 'Country', name: site.serviceArea }
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -24,10 +26,10 @@ const structuredData = {
     addressRegion: contact.address.region,
     addressCountry: 'NG',
   },
-  areaServed: 'Abuja',
+  areaServed,
   makesOffer: services.map((service) => ({
     '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: service.title, description: service.summary },
+    itemOffered: { '@type': 'Service', name: service.title, description: service.summary, areaServed },
   })),
   ...(facebookUrl ? { sameAs: [facebookUrl] } : {}),
 }

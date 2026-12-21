@@ -81,7 +81,7 @@ export function Footer() {
           <p>
             &copy; {year} {site.name}. All rights reserved.
           </p>
-          <p>{site.location}</p>
+          <p>Serving clients across {site.serviceArea}</p>
         </div>
       </div>
     </footer>

@@ -6,23 +6,22 @@ import './globals.css'
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 
-const title = `${site.name} | Sound, Lighting & LED Screen Rentals in Abuja`
+const title = `${site.name} | Sound, Lighting & LED Screen Rentals Across ${site.serviceArea}`
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title,
   description: site.seoDescription,
   keywords: [
-    'sound system rental Abuja',
-    'stage lighting Abuja',
-    'LED screen rental Abuja',
-    'event production Abuja',
+    'sound system rental Nigeria',
+    'stage lighting Nigeria',
+    'LED screen rental Nigeria',
+    'event production Nigeria',
     'event technical support Nigeria',
-    'sound rental Kubwa',
-    'musical instrument rental Abuja',
-    'sound engineering and stage lighting training Abuja',
-    'audiovisual technical consultancy Abuja',
-    'sound and lighting equipment maintenance Abuja',
+    'musical instrument rental Nigeria',
+    'sound engineering and stage lighting training Nigeria',
+    'audiovisual technical consultancy Nigeria',
+    'sound and lighting equipment maintenance Nigeria',
     'SPETTCOM',
   ],
   openGraph: {

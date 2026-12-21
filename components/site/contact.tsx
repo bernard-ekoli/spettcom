@@ -1,5 +1,5 @@
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react'
-import { contact, facebookUrl, fullAddress, mapsLink, whatsappLink } from '@/lib/site-data'
+import { contact, facebookUrl, fullAddress, mapsLink, site, whatsappLink } from '@/lib/site-data'
 import { FacebookIcon, WhatsAppIcon } from './brand-icons'
 import { Reveal } from './reveal'
 
@@ -22,8 +22,8 @@ export function Contact() {
             Let&apos;s bring your event to life.
           </h2>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-primary-foreground/80 text-pretty">
-            Tell us the date, venue and what you need, and we&apos;ll put together the right sound, lighting and screen
-            setup for your event.
+            We work across {site.serviceArea}. Tell us your event date, venue and city so we can plan the right sound,
+            lighting and screen setup for you.
           </p>
         </Reveal>
 
@@ -64,7 +64,7 @@ export function Contact() {
         <Reveal delay={250}>
           <dl className="mt-16 grid gap-10 border-t border-primary-foreground/20 pt-10 md:grid-cols-2">
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.25em] text-primary-foreground/65">Address</dt>
+              <dt className="text-xs font-bold uppercase tracking-[0.25em] text-primary-foreground/65">Office address</dt>
               <dd className="mt-3">
                 <address className="flex gap-3 text-lg font-bold not-italic leading-relaxed">
                   <MapPin className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />

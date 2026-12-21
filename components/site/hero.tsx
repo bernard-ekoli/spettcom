@@ -13,7 +13,7 @@ export function Hero() {
         <div className="lg:col-span-6">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-primary animate-in fade-in slide-in-from-bottom-3 duration-700 fill-mode-backwards">
             <span aria-hidden="true" className="h-px w-10 bg-accent" />
-            Based in {site.location}
+            Serving all of {site.serviceArea}
           </p>
 
           <h1
