@@ -11,7 +11,7 @@ const title = `${site.name} | Sound, Lighting & LED Screen Rentals in Abuja`
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title,
-  description: site.description,
+  description: site.seoDescription,
   keywords: [
     'sound system rental Abuja',
     'stage lighting Abuja',
@@ -20,6 +20,9 @@ export const metadata: Metadata = {
     'event technical support Nigeria',
     'sound rental Kubwa',
     'musical instrument rental Abuja',
+    'sound engineering and stage lighting training Abuja',
+    'audiovisual technical consultancy Abuja',
+    'sound and lighting equipment maintenance Abuja',
     'SPETTCOM',
   ],
   openGraph: {
@@ -27,13 +30,13 @@ export const metadata: Metadata = {
     locale: 'en_NG',
     siteName: site.name,
     title,
-    description: site.description,
+    description: site.seoDescription,
     images: [{ url: heroImage.src, width: heroImage.width, height: heroImage.height, alt: heroImage.alt }],
   },
   twitter: {
     card: 'summary_large_image',
     title,
-    description: site.description,
+    description: site.seoDescription,
     images: [heroImage.src],
   },
   alternates: { canonical: '/' },

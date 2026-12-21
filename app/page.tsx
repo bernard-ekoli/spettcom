@@ -12,7 +12,7 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: site.name,
-  description: site.description,
+  description: site.seoDescription,
   url: site.url,
   logo: new URL(site.logo.src, site.url).toString(),
   image: new URL(heroImage.src, site.url).toString(),
@@ -25,7 +25,10 @@ const structuredData = {
     addressCountry: 'NG',
   },
   areaServed: 'Abuja',
-  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title } })),
+  makesOffer: services.map((service) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: service.title, description: service.summary },
+  })),
   ...(facebookUrl ? { sameAs: [facebookUrl] } : {}),
 }
 

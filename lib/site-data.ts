@@ -27,6 +27,8 @@ export const site = {
   shortName: 'SPETTCOM',
   description:
     'Professional sound systems, stage lighting and LED screen rentals for concerts, weddings, conferences and church programmes in Abuja.',
+  seoDescription:
+    'SPETTCOM offers sound, stage lighting and LED screen rentals in Abuja, plus professional training, technical consultancy and equipment maintenance.',
   url: 'https://spettcom.vercel.app',
   location: 'Abuja, Nigeria',
   logo: {
@@ -139,6 +141,7 @@ export const about = {
     'SPETTCOM Sounds & Lights is a professional sound, lighting and LED screen rental company based in Kubwa, Abuja.',
     'We supply and operate sound systems, stage lighting, LED screens and instruments for concerts, live recordings, conferences, weddings, church programmes, corporate events and outdoor shows.',
     'Our own equipment and an experienced on-site team mean clear sound, well-lit stages and an event that runs without technical surprises.',
+    'We also offer hands-on training, technical consultancy and equipment maintenance for individuals, churches and organisations.',
   ],
   eventTypes: [
     'Concerts',
@@ -156,9 +159,10 @@ export type Service = {
   id: string
   title: string
   summary: string
+  enquiryFields?: string[]
 }
 
-export const services: Service[] = [
+export const eventServices: Service[] = [
   {
     id: 'sound',
     title: 'Professional Sound System Rentals',
@@ -191,6 +195,39 @@ export const services: Service[] = [
     summary: 'Experienced engineers on digital consoles mixing your event live from soundcheck to the final song.',
   },
 ]
+
+export const supportServices = [
+  {
+    id: 'training',
+    title: 'Professional Training',
+    summary:
+      'Hands-on training in sound engineering, audio mixing, stage lighting, equipment operation and live event production for individuals, churches and organisations.',
+    enquiryFields: ['Training topic', 'Number of participants', 'Location'],
+  },
+  {
+    id: 'consultancy',
+    title: 'Technical Consultancy',
+    summary:
+      'We advise churches, event centres and corporate organisations on sound system selection, equipment procurement, venue acoustics, lighting and audiovisual system planning.',
+    enquiryFields: ['Venue or organisation', 'Project location', 'Advice needed'],
+  },
+  {
+    id: 'maintenance',
+    title: 'Equipment Maintenance',
+    summary:
+      'We troubleshoot, service and maintain sound systems, lighting equipment and audiovisual installations to keep them reliable and extend their working life.',
+    enquiryFields: ['Equipment or system', 'Issue or service needed', 'Location'],
+  },
+] as const satisfies Service[]
+
+export const services = [...eventServices, ...supportServices]
+
+export function serviceEnquiry({ title, enquiryFields }: Service) {
+  if (!enquiryFields) {
+    return `Hello SPETTCOM, I'd like a quote for ${title.toLowerCase()}.\n\nEvent type:\nDate:\nVenue:`
+  }
+  return `Hello SPETTCOM, I'd like to enquire about ${title}.\n\n${enquiryFields.map((field) => `${field}:`).join('\n')}`
+}
 
 export const serviceImages: (SiteImage & { caption: string })[] = [
   { ...images.lighting, caption: 'Stage and event lighting' },

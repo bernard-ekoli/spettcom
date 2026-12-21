@@ -1,8 +1,14 @@
 import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
-import { serviceImages, services } from '@/lib/site-data'
+import { ArrowUpRight, GraduationCap, MessagesSquare, Wrench } from 'lucide-react'
+import { eventServices, serviceEnquiry, serviceImages, supportServices, type Service } from '@/lib/site-data'
 import { QuoteLink } from './quote-link'
 import { Reveal } from './reveal'
+
+const supportIcons = {
+  training: GraduationCap,
+  consultancy: MessagesSquare,
+  maintenance: Wrench,
+}
 
 export function Services() {
   const [lead, ...rest] = serviceImages
@@ -25,7 +31,7 @@ export function Services() {
 
         <div className="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-16">
           <ol className="lg:col-span-7">
-            {services.map((service, index) => (
+            {eventServices.map((service, index) => (
               <li key={service.id} className="border-t border-foreground/15 last:border-b">
                 <Reveal delay={index * 60}>
                   <article
@@ -46,14 +52,7 @@ export function Services() {
                         {service.summary}
                       </p>
                     </div>
-                    <QuoteLink
-                      message={`Hello SPETTCOM, I'd like a quote for ${service.title.toLowerCase()}.\n\nEvent type:\nDate:\nVenue:`}
-                      className="col-start-2 mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-primary md:col-start-3 md:mt-0"
-                    >
-                      Enquire
-                      <span className="sr-only"> about {service.title}</span>
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </QuoteLink>
+                    <ServiceEnquiry service={service} className="col-start-2 mt-4 md:col-start-3 md:mt-0" />
                   </article>
                 </Reveal>
               </li>
@@ -76,8 +75,49 @@ export function Services() {
             </div>
           </div>
         </div>
+
+        <ol start={eventServices.length + 1} className="mt-14 grid md:mt-20 lg:grid-cols-3 lg:gap-10">
+          {supportServices.map((service, index) => {
+            const Icon = supportIcons[service.id]
+            return (
+              <li key={service.id} className="border-t border-foreground/15">
+                <Reveal delay={index * 60} className="h-full">
+                  <article aria-labelledby={`service-${service.id}`} className="flex h-full flex-col py-7 md:py-8">
+                    <div aria-hidden="true" className="flex items-center gap-3 text-sm font-bold tabular-nums text-primary">
+                      {String(eventServices.length + index + 1).padStart(2, '0')}
+                      <Icon className="size-6" />
+                    </div>
+                    <h3
+                      id={`service-${service.id}`}
+                      className="mt-4 text-xl font-extrabold tracking-tight text-balance md:text-2xl"
+                    >
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 mb-5 max-w-2xl flex-1 leading-relaxed text-muted-foreground text-pretty">
+                      {service.summary}
+                    </p>
+                    <ServiceEnquiry service={service} />
+                  </article>
+                </Reveal>
+              </li>
+            )
+          })}
+        </ol>
       </div>
     </section>
+  )
+}
+
+function ServiceEnquiry({ service, className = '' }: { service: Service; className?: string }) {
+  return (
+    <QuoteLink
+      message={serviceEnquiry(service)}
+      className={`inline-flex w-fit items-center gap-1.5 text-sm font-bold text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-primary ${className}`}
+    >
+      Enquire
+      <span className="sr-only"> about {service.title}</span>
+      <ArrowUpRight className="size-4" aria-hidden="true" />
+    </QuoteLink>
   )
 }
 
