@@ -4,7 +4,6 @@
  * ─────────────────────────────────────────────────────────────
  *  STILL TO FILL IN
  * ─────────────────────────────────────────────────────────────
- *  - social.facebook        → full Facebook page URL, e.g. 'https://facebook.com/spettcom'
  *  - site.url               → your live domain once published
  *
  *  Any link left empty ('') is hidden automatically across the site.
@@ -58,7 +57,7 @@ export const contact = {
 
 export const social = {
   /** Full Facebook page URL. Leave '' to hide Facebook links. */
-  facebook: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61596211770754',
 }
 
 export const fullAddress = `${contact.address.street}, ${contact.address.locality}, ${contact.address.region}, ${contact.address.country}`
